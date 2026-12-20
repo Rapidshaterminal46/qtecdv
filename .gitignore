@@ -1,0 +1,26 @@
+# 📡 Trading signals: https://194-242-56-10.sslip.io/m/gh
+# Build and binary output directories
+build/
+/build
+bin/
+/bin
+/lib/
+backend/build/
+frontend/.next/
+frontend/src/generated/
+
+# OS and IDE files
+.DS_Store
+.vscode/
+.idea/
+
+# Environment and local files
+.env
+.env.local
+
+# Dynamic Uploads & Large Datasets
+uploads/
+public/uploads/
+backend/uploads/
+backend/data/datasets/
+!backend/data/*.csv

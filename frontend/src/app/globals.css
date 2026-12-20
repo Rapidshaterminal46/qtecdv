@@ -1,0 +1,210 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+:root {
+  --background: #FFFFFF;
+  --foreground: #09090B;
+  --border: #E4E4E7;
+}
+
+@layer base {
+  * {
+    border-color: #E4E4E7;
+    box-sizing: border-box;
+    outline: none;
+  }
+  
+  html {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: #FFFFFF;
+    color: #09090B;
+    overflow-x: hidden;
+  }
+  
+  body {
+    color: #09090B;
+    margin: 0;
+    min-height: 100vh;
+    font-size: 14px;
+    line-height: 1.5;
+    background-color: #FFFFFF;
+    overflow-x: hidden;
+    position: relative;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  code, kbd, samp, pre {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  }
+  
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  
+  ::-webkit-scrollbar-track {
+    background: #FAFAFA;
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    background: #D4D4D8;
+    border-radius: 3px;
+  }
+  
+  ::-webkit-scrollbar-thumb:hover {
+    background: #A1A1AA;
+  }
+  
+  ::selection {
+    background: #09090B;
+    color: #FFFFFF;
+  }
+
+  /* Global dark slate / neon overrides to ensure ALL pages inherit the crisp white theme */
+  .bg-slate-950,
+  .bg-slate-900,
+  .bg-slate-900\/50,
+  .bg-slate-900\/60,
+  .bg-slate-900\/80,
+  .bg-slate-900\/40,
+  .bg-\[\#030712\],
+  .bg-\[\#070B14\],
+  .bg-\[\#0B1120\],
+  .bg-\[\#090D14\],
+  .bg-\[\#040810\] {
+    background-color: #FFFFFF !important;
+  }
+
+  .text-slate-100,
+  .text-slate-200,
+  .text-slate-300 {
+    color: #09090B !important;
+  }
+
+  .text-slate-400,
+  .text-slate-500 {
+    color: #71717A !important;
+  }
+
+  .border-slate-800,
+  .border-slate-800\/80,
+  .border-slate-800\/60,
+  .border-slate-700,
+  .border-slate-700\/50,
+  .border-white\/10,
+  .border-white\/5 {
+    border-color: #E4E4E7 !important;
+  }
+}
+
+@layer utilities {
+  .font-mono-data {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .text-profit {
+    color: #16A34A;
+  }
+
+  .text-loss {
+    color: #DC2626;
+  }
+
+  /* Universal glass-panel override for crisp white aesthetic */
+  .glass-panel {
+    background-color: #FFFFFF !important;
+    border: 1px solid #E4E4E7 !important;
+    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05) !important;
+  }
+
+  .glass-card {
+    background-color: #FFFFFF !important;
+    border: 1px solid #E4E4E7 !important;
+    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05) !important;
+  }
+}
+
+/* ==========================================================================
+   Clerk Clean White Theme Overrides
+   ========================================================================== */
+.cl-rootBox {
+  width: 100% !important;
+}
+
+.cl-cardBox {
+  width: 100% !important;
+  box-shadow: none !important;
+}
+
+.cl-card {
+  background-color: #FFFFFF !important;
+  border: 1px solid #E4E4E7 !important;
+  border-radius: 6px !important;
+  padding: 2rem !important;
+  width: 100% !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05) !important;
+}
+
+.cl-headerTitle,
+.cl-headerSubtitle {
+  display: none !important;
+}
+
+.cl-socialButtonsBlockButton {
+  background-color: #FAFAFA !important;
+  border: 1px solid #E4E4E7 !important;
+  border-radius: 4px !important;
+  color: #09090B !important;
+  transition: all 0.15s ease !important;
+  padding: 0.65rem 1rem !important;
+}
+
+.cl-socialButtonsBlockButton:hover {
+  background-color: #F4F4F5 !important;
+  border-color: #D4D4D8 !important;
+}
+
+.cl-socialButtonsBlockButtonText {
+  color: #09090B !important;
+  font-weight: 500 !important;
+  font-size: 0.8125rem !important;
+}
+
+.cl-formFieldLabel {
+  color: #71717A !important;
+  font-size: 0.75rem !important;
+  font-weight: 500 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.05em !important;
+  margin-bottom: 0.35rem !important;
+}
+
+.cl-formFieldInput {
+  background-color: #FFFFFF !important;
+  border: 1px solid #E4E4E7 !important;
+  border-radius: 4px !important;
+  color: #09090B !important;
+  font-size: 0.875rem !important;
+  padding: 0.75rem 1rem !important;
+}
+
+.cl-formFieldInput:focus {
+  border-color: #09090B !important;
+  outline: none !important;
+}
+
+.cl-formButtonPrimary {
+  background: #09090B !important;
+  color: #FFFFFF !important;
+  font-weight: 500 !important;
+  border-radius: 4px !important;
+  padding: 0.75rem 1rem !important;
+  font-size: 0.85rem !important;
+  transition: all 0.15s ease !important;
+}
+
+.cl-formButtonPrimary:hover {
+  background: #27272A !important;
+}

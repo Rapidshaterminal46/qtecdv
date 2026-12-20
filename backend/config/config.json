@@ -1,0 +1,19 @@
+{
+    "strategy": "MovingAverageCross",
+
+    "csvFile": "data/sample.csv",
+
+    "initialCash": 10000,
+
+    "commission": 0.001,
+
+    "stopLossPercent": 0.05,
+
+    "takeProfitPercent": 0.10,
+
+    "slippage": 0.001,
+
+    "shortMAPeriod": 10,
+
+    "longMAPeriod": 20
+}

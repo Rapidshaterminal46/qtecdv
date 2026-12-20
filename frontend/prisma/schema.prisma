@@ -1,0 +1,190 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id            String          @id @default(cuid())
+  clerkId       String          @unique
+  email         String          @unique
+  name          String?
+  plan          Plan            @default(FREE)
+  createdAt     DateTime        @default(now())
+  updatedAt     DateTime        @updatedAt
+  backtests     Backtest[]
+  usage         BacktestUsage[]
+  datasets      Dataset[]
+  notifications Notification[]
+  subscriptions Subscription[]
+}
+
+model Notification {
+  id        String   @id @default(cuid())
+  userId    String
+  title     String
+  message   String
+  type      String   @default("system")
+  read      Boolean  @default(false)
+  link      String?
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([userId, read])
+}
+
+model Dataset {
+  id         String        @id @default(cuid())
+  name       String
+  symbol     String
+  assetClass String        @default("EQUITY")
+  timeframe  String        @default("1d")
+  source     String        @default("CSV_UPLOAD")
+  filePath   String
+  fileSize   Int
+  rowCount   Int           @default(0)
+  startDate  DateTime?
+  endDate    DateTime?
+  version    String        @default("v1.0.0")
+  status     DatasetStatus @default(VALIDATED)
+  columnMap  Json?
+  validation Json?
+  userId     String
+  createdAt  DateTime      @default(now())
+  updatedAt  DateTime      @updatedAt
+  backtests  Backtest[]
+  user       User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([userId, symbol])
+}
+
+model Backtest {
+  id                   String        @id @default(cuid())
+  strategy             String
+  initialCapital       Float
+  finalEquity          Float
+  netProfit            Float
+  totalReturnPercent   Float
+  totalTrades          Int
+  winningTrades        Int
+  losingTrades         Int
+  winRatePercent       Float
+  averageWin           Float
+  averageLoss          Float
+  largestWin           Float
+  largestLoss          Float
+  maximumDrawdown      Float
+  profitFactor         Float
+  expectancy           Float
+  annualizedReturn     Float
+  annualizedVolatility Float
+  sharpeRatio          Float
+  status               String
+  datasetId            String?
+  userId               String
+  createdAt            DateTime      @default(now())
+  dataset              Dataset?      @relation(fields: [datasetId], references: [id])
+  user                 User          @relation(fields: [userId], references: [id])
+  equityCurve          EquityPoint[]
+  trades               Trade[]
+
+  @@index([userId])
+  @@index([userId, createdAt])
+}
+
+model Trade {
+  id             String   @id @default(cuid())
+  timestamp      DateTime
+  side           String
+  quantity       Int
+  executionPrice Float
+  commission     Float
+  cashFlow       Float
+  backtestId     String
+  backtest       Backtest @relation(fields: [backtestId], references: [id])
+}
+
+model EquityPoint {
+  id         String   @id @default(cuid())
+  timestamp  DateTime
+  equity     Float
+  backtestId String
+  backtest   Backtest @relation(fields: [backtestId], references: [id])
+}
+
+model BacktestUsage {
+  id        String   @id @default(cuid())
+  userId    String
+  date      DateTime
+  count     Int      @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, date])
+  @@index([userId, date])
+}
+
+model Subscription {
+  id                     String             @id @default(cuid())
+  userId                 String
+  provider               String             @default("razorpay")
+  providerSubscriptionId String             @unique
+  status                 SubscriptionStatus @default(CREATED)
+  plan                   Plan
+  currentPeriodStart     DateTime?
+  currentPeriodEnd       DateTime?
+  cancelledAt            DateTime?
+  createdAt              DateTime           @default(now())
+  updatedAt              DateTime           @updatedAt
+  user                   User               @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([userId, status])
+}
+
+model BillingEvent {
+  id              String             @id @default(cuid())
+  provider        String             @default("razorpay")
+  providerEventId String             @unique
+  eventType       String
+  status          BillingEventStatus @default(RECEIVED)
+  payload         Json
+  processedAt     DateTime?
+  failedAt        DateTime?
+  errorMessage    String?
+  createdAt       DateTime           @default(now())
+
+  @@index([provider, eventType])
+  @@index([createdAt])
+}
+
+enum Plan {
+  FREE
+  PRO
+}
+
+enum DatasetStatus {
+  UNVALIDATED
+  VALIDATED
+  ERROR
+}
+
+enum SubscriptionStatus {
+  CREATED
+  ACTIVE
+  PAUSED
+  CANCELLED
+  EXPIRED
+}
+
+enum BillingEventStatus {
+  RECEIVED
+  PROCESSED
+  FAILED
+}
